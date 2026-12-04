@@ -589,7 +589,7 @@ if __name__ == "__main__":
 
     # Plot a line to represent which target to observe
     if args.switch is not None:
-        kwargs = {"color": COLS["grey1"], "LW": 5}
+        kwargs = {"color": COLS["grey1"], "linewidth": 5}
 
         first = True
         for sw in swinfo:
@@ -685,7 +685,9 @@ if __name__ == "__main__":
                     width = (utcs[1] - utcs[0]) * 2
                     if high_start is None:
                         # never goes above 45deg, only dots and no arrows
-                        axr.plot([utc_start, utc_end], [y, y], ls="dotted", color=col_moon)
+                        axr.plot(
+                            [utc_start, utc_end], [y, y], ls="dotted", color=col_moon
+                        )
                     else:
                         # dashed line while in high period
                         axr.plot([high_start, high_end], [y, y], "--", color=col_moon)
@@ -698,7 +700,12 @@ if __name__ == "__main__":
                                 color=col_moon,
                                 zorder=20,
                             )
-                            axr.plot([utc_start, high_start], [y, y], ls="dotted", color=col_moon)
+                            axr.plot(
+                                [utc_start, high_start],
+                                [y, y],
+                                ls="dotted",
+                                color=col_moon,
+                            )
                         if high_end != utc_end:
                             # moves below 45 deg before setting
                             axr.plot(
@@ -707,7 +714,9 @@ if __name__ == "__main__":
                                 color=col_moon,
                                 zorder=20,
                             )
-                            axr.plot([high_end, utc_end], [y, y], ls="dotted", color=col_moon)
+                            axr.plot(
+                                [high_end, utc_end], [y, y], ls="dotted", color=col_moon
+                            )
                 axr.plot([utc_start, utc_start], [y - lbar, y + lbar], color=col_moon)
                 axr.plot([utc_end, utc_end], [y - lbar, y + lbar], color=col_moon)
 
