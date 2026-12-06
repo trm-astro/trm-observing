@@ -669,26 +669,18 @@ if __name__ == "__main__":
                 else:
                     # we want to highlight when the targets are above 45deg,
                     # as that's the limit in high humidity
-                    start = True
-                    high_start = None
-                    high_end = None
-                    for alt, utc in zip(alts[ok], utcs[ok]):
-                        if alt > 45:
-                            if start:
-                                # start high period
-                                high_start = utc
-                                start = False
-                            else:
-                                # update end time of high period
-                                high_end = utc
+                    above_45 = np.where(alts[ok] > 45)[0]
                     # Plot arrows & a dotted line when below 45deg
                     width = (utcs[1] - utcs[0]) * 2
-                    if high_start is None:
-                        # never goes above 45deg, only dots and no arrows
+                    if above_45.size <= 1:
+                        # never goes above 45deg, or only one point above 45deg
+                        # only dots and no arrows
                         axr.plot(
                             [utc_start, utc_end], [y, y], ls="dotted", color=col_moon
                         )
                     else:
+                        high_start = utcs[ok][above_45[0]]
+                        high_end = utcs[ok][above_45[-1]]
                         # dashed line while in high period
                         axr.plot([high_start, high_end], [y, y], "--", color=col_moon)
 
